@@ -1,0 +1,11 @@
+Figure 1 source relationships
+
+Figure_1_Methodology.pptx is the editable publication master. It contains native PowerPoint shapes, grouped structural paths, text boxes and Office Math equations. Figure_1_Methodology.pdf, .emf and .svg are vector exports from this master. No raster image is present in the methodology figure.
+
+Wind_Tower_and_Joint_Source.pptx preserves the author supplied structural source. The first group on its single slide supplies the wind support structure. Its geometry is preserved and the line width is adjusted for the figure scale. The enlarged joint group is retained in the source but is not used in Figure 1.
+
+Fig01_IllustrativeHistory.csv and Fig01_IllustrativeVertices.csv supply the dimensionless history and retained vertex illustration. Fig01_IllustrativeEvents.csv supplies the event fan angles. The short anchor residue and joining glyphs are conceptual drawings. These drawings are not experimental observations.
+
+Scientific definitions and dependencies follow Main_Manuscript Sections 2 to 4 and Supplementary_Information Sections S1 and S3 to S9. The four panels are paired inputs, parallel archives, later queries and validation. The native source contains provenance notes. The plain text caption uses braces to group mathematical indices and exponents. The synchronized Word caption contains native editable Office Math objects.
+
+Text uses Times New Roman. Equations use Cambria Math. The nominal canvas is 180 mm by 170 mm. PowerPoint retains its standard subpoint coordinate precision. All exported vectors can be scaled without image resampling. Original data files are unchanged.
