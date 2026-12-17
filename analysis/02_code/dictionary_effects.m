@@ -1,5 +1,4 @@
 function counts = dictionary_effects(resultDirectory,destination)
-% Hold the candidate dictionary fixed within each error versus regret comparison.
 formal = fullfile(resultDirectory,'formal');
 M = readtable(fullfile(formal,'all_metrics.csv'),'TextType','string');
 M = sortrows(M(M.Method=="anchor_residual" & M.WindowSamples==512,:),{'RecordID','K','Exponent'});

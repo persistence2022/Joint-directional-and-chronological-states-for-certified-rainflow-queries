@@ -1,9 +1,4 @@
 function publication_panels(source,destination,dataFolder,choose,mode)
-%PUBLICATION_PANELS Typeset and export the scientific panels in MATLAB.
-% source contains native Fig_*.fig files. dataFolder contains the Fig_XX
-% input tables. Existing scientific series stay at their original abscissae.
-% Use 'native' to save formatted FIG only, 'all' to include PDF/SVG/EMF/PNG,
-% or 'preview' for a PNG without changing the source files.
 if nargin<4||isempty(choose),choose="*";end
 if nargin<5,mode="all";end
 if ~exist(destination,'dir'),mkdir(destination);end
@@ -21,7 +16,6 @@ for i=1:numel(names)
     file=fullfile(destination,stem);
     if mode~="preview",savefig(f,[file '.fig']);end
     if mode=="all"
-        % Render from the saved object so both entry points use identical axes.
         clear closeFigure
         f=openfig([file '.fig'],'invisible'); closeFigure=onCleanup(@()close(f));
         prepareAxes(f);
@@ -41,7 +35,6 @@ end
 end
 
 function prepareAxes(f)
-% Manual minor tick arrays prevent logarithmic axes from adding ticks on load.
 for ax=reshape(findall(f,'type','axes'),1,[])
    set(ax,'XMinorTick','off','YMinorTick','off')
    if strcmp(ax.XScale,'log'),ax.XAxis.MinorTickValues=[];end
@@ -54,7 +47,6 @@ function compose(f,stem,dataFolder)
 c=colours();id=erase(stem,'Fig_');a=findall(f,'type','axes');
 labels=arrayfun(@(x) string(x.Title.String),a);inset=a(labels=="");a=a(labels~="");labels=labels(labels~="");
 [labels,idx]=sort(labels(:)); a=a(idx);assert(isequal(labels(:)',["(a)","(b)","(c)","(d)"]),'Panel order differs from the scientific source.')
-% Store the data references before reparenting, including series without keys.
 evidence=series(f);
 for j=1:4
    if ~isempty(a(j).Legend), delete(a(j).Legend);end
@@ -62,7 +54,6 @@ for j=1:4
 end
 if ~isempty(inset),inset.Parent=f;end
 delete(findall(f,'Type','tiledlayout'));
-% Coordinates are in typographical points. The 180 mm width is common.
 height=136;left=42;mid=291;right=498;edge=243;bottom=34;gap=44;top=18;
 switch id
     case '02',height=133;
@@ -148,7 +139,7 @@ for ax=reshape(findall(f,'Type','axes'),1,[])
     if ismember(obj.Type,{'line','stair','scatter','errorbar','bar','area','patch','surface','image','constantline'})
      for prop={'XData','YData','ZData','YNegativeDelta','YPositiveDelta','XNegativeDelta','XPositiveDelta','Value'}
         name=prop{1};
-        if isprop(obj,name),S(end+1,:)={obj,name,obj.(name)};end %#ok<AGROW>
+        if isprop(obj,name),S(end+1,:)={obj,name,obj.(name)};end
      end
     end
  end
@@ -163,7 +154,6 @@ c.darkteal=[0 108 98]/255;c.pale=[221 231 236]/255;
 end
 
 function L=key(ax,items,s,where,n,dx,dy,tok)
-% Anchor a local key to free space measured from the data rectangle.
 if nargin<5,n=1;end
 if nargin<6,dx=0;end
 if nargin<7,dy=0;end
@@ -194,15 +184,12 @@ T=label(ax,0,0,str,h,col,sz);set(T,'Units','normalized','Position',[x y 0]);
 end
 
 function vertexStyle(ch)
-% Preserve coincident series using a broad open circle and a smaller triangle.
 set(ch(3),'LineWidth',1.35,'Marker','diamond','MarkerSize',6.3,'MarkerFaceColor','none');
 set(ch(2),'LineWidth',1.35,'Marker','o','MarkerSize',9,'MarkerFaceColor','none');
 set(ch(1),'LineWidth',1.1,'LineStyle','--','Marker','^','MarkerSize',4.7,'MarkerFaceColor','none');
 end
 
 function classes(ax,loc)
-% Coloured symbols identify the synthetic input class. Dashes identify
-% the Cartesian representation and solid curves the coalesced cone state.
 l=findall(ax,'Type','line');l=l(arrayfun(@(o) numel(o.XData)==5,l));
 assert(numel(l)==6); mk={'^','s','o'};
 for r=1:3
@@ -220,8 +207,6 @@ end
 
 function tail(ax,l,labels,lo,loc,scale)
 if nargin<6,scale=1;end
-% The ordinate remains a cumulative fraction. Tick labels give exact
-% cumulative counts on the common denominator of 30 observations.
 for k=1:numel(l)
  set(l(k),'LineWidth',1.35);
  mk={'o','s','^'};sz=[6.7 4.3 3.6];
@@ -466,8 +451,6 @@ switch id
   set(y,'XScale','log','XLim',[.35 155],'XTick',[.5 1 2 5 10 20 50 100],...
            'XTickLabel',{'0.5','1','2','5','10','20','50','100'},'YLim',[-.025 1.035]);
   y.YLabel.String='Cumulative fraction of segments';
-  % First require both exponents on one segment. Then require all the
-  % retained segments of a parent. Method and budget remain fixed.
   A=readtable(fullfile(dataFolder,'Fig_S02','FigS04_Gap_segmentation_data.csv'),'TextType','string');
   m=["anchor_residual","wave_uniform","wave_adaptive"];K=[4 8 16 32];
   P=zeros(3,4);Q=P;mk={'diamond','o','^'};co=[c.blue;c.amber;c.teal];l=gobjects(4,1);
@@ -523,7 +506,6 @@ switch id
   set(w,'YLim',[.65 6.4],'YTick',1:6);
   key(w,s([3 2 1]),{'Baseline cone','Accelerated cone','Raw reference'},'ne');
  case 'S05'
-  % Compute fill from the pass count. Round only the displayed percentage.
   Q=readtable(fullfile(dataFolder,'Fig_S05','FigS03_All_source_certificates_data.csv'),'TextType','string');
   K=[4 8 16 32];sets=["historical","external","simulation","external_new_dtu"];totals=[342 72 1 2];
   for j=1:4
@@ -553,8 +535,6 @@ switch id
  case 'S06'
   G=readtable(fullfile(dataFolder,'Fig_S06','Fig_S06a_geometry.csv'));
   assert(height(G)==27&&isequal(G.Sample(:),repmat((1:9)',3,1)));
-  % Map each vector edge and marker to the corresponding PowerPoint row.
-  % The image in the composite is native linework, with no bitmap layer.
   for k=1:9
     [~,ix]=min(abs(u(k).XData(:)-(3+.825*(0:8))),[],2);
     row=double(k<9)+double(k<=7&~ismember(k,[3 6]));

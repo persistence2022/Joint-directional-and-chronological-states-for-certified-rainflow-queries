@@ -1,13 +1,9 @@
 function result=export_figures(outputDirectory)
-%EXPORT_FIGURES Write the publication set from the corresponding native files.
-% Specify an output directory separate from the source directory.
 root=fileparts(mfilename('fullpath'));
 if nargin<1 || isempty(outputDirectory),outputDirectory=fullfile(pwd,'publication_figures');end
 if ~isfolder(outputDirectory),mkdir(outputDirectory);end
 F=fullfile(root,'Figures');data=fullfile(root,'Data');
 if ~isfolder(F)
-    % Standalone figure collection. The MATLAB sources are in
-    % Figures_Final/Sources/Original_Export_Programs beside the data tree.
     src=fileparts(root);collection=fileparts(src);
     F=fullfile(fileparts(collection),'Figures');data=fullfile(src,'Data');
     if ~isfolder(F)

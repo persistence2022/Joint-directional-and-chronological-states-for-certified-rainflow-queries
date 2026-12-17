@@ -1,6 +1,4 @@
 function S = continuation_and_pairing(inputFile,destination)
-% Continuation of the reversal example and descriptive contrasts on matched records.
-% Input is the table produced by the full record experiment.
 if ~isfolder(destination), mkdir(destination); end
 exponents = [1 1.5 2 3 5 7];
 tails = (0:256)'/64;
@@ -81,7 +79,6 @@ S = struct('ContinuedCases',height(G),'MatchedHistoryBudgets',height(R),'Histori
 end
 
 function j = cost(x,m)
-% Direct open count and an independent reduction with residual half cycles.
 c = rainflow(x);
 j = sum(c(:,1).*(c(:,2).^m),1);
 [closed,residual] = dtarchive.reduce4(x,m);

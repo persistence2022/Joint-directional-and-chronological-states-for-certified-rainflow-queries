@@ -1,4 +1,3 @@
-"""Recalculate the continuation law and paired outcomes from cycle costs and query rows."""
 import argparse
 import csv
 import json
@@ -13,7 +12,6 @@ def rows(path):
         yield from csv.DictReader(stream)
 
 def rainflow(history, m):
-    """Three point stack with half weights at both open ends."""
     y = []
     for a in history:
         if not y or a != y[-1]:

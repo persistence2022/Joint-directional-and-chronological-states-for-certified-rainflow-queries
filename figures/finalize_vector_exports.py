@@ -1,8 +1,3 @@
-"""Center MATLAB vector PDF pages and normalize EMF physical canvas metadata.
-
-No vector coordinates, line widths, strings or scientific data are scaled.
-PDFs receive translation only. EMF drawing records are byte unchanged.
-"""
 from pathlib import Path
 from collections import Counter
 import argparse, hashlib, json, struct
@@ -52,8 +47,6 @@ def finalize_emf(path,dim,backupdir):
     bounds=struct.unpack_from('<4i',raw,8)
     oldframe=struct.unpack_from('<4i',raw,24)
     olddevice=struct.unpack_from('<4i',raw,72)
-    # MATLAB screen metadata can report a display-dependent physical DPI.
-    # Canvas frame is the publication size and device units are standard 96 DPI.
     new=bytearray(raw)
     struct.pack_into('<4i',new,24,0,0,round(dim[0]*100),round(dim[1]*100))
     device_pixels=olddevice[:2]
